@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Comfort Dashboard</title>
+  <meta name="description" content="A warm, private space to feel taken care of." />
+  <meta name="theme-color" content="#ff85a2" />
+
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="assets/icons/icon-192.png" />
+
+  <link rel="stylesheet" href="css/reset.css" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/themes.css" />
+</head>
+<body>
+  <a class="skip-link" href="#app">Skip to content</a>
+
+  <main id="app">
+    <!-- ===== Header ===== -->
+    <header class="app-header">
+      <h1 class="app-header__greeting">Hi Love <span aria-hidden="true">❤️</span></h1>
+      <p class="app-header__subtitle">
+        I know today has been difficult. Let me take care of you today.
+      </p>
+    </header>
+
+    <!-- ===== Stage: avatar, decorations, speech ===== -->
+    <section class="stage" id="stage" aria-label="Mini-Me companion">
+      <div class="stage__decor" id="particleField" aria-hidden="true"></div>
+      <div class="stage__avatar-wrap" id="avatarMount"></div>
+      <div class="speech-bubble" id="speechBubble">Hi love, I'm here with you.</div>
+    </section>
+
+    <!-- ===== Mood check-in ===== -->
+    <section aria-label="How are you feeling?">
+      <div class="mood-row" role="group" aria-label="Choose your mood">
+        <button class="mood-chip" data-mood="better" aria-pressed="false">
+          <span class="mood-chip__emoji" aria-hidden="true">😊</span>
+          <span class="mood-chip__label">Better</span>
+        </button>
+        <button class="mood-chip" data-mood="hug" aria-pressed="false">
+          <span class="mood-chip__emoji" aria-hidden="true">🥺</span>
+          <span class="mood-chip__label">Need Hug</span>
+        </button>
+        <button class="mood-chip" data-mood="hurts" aria-pressed="false">
+          <span class="mood-chip__emoji" aria-hidden="true">😣</span>
+          <span class="mood-chip__label">Hurts</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ===== Main CTA: triggers a random comfort scene ===== -->
+    <button class="cta-button" id="ctaButton">What can I do for you next?</button>
+
+    <!-- ===== Bottom nav ===== -->
+    <nav class="nav-row" aria-label="Comfort tools">
+      <button class="icon-btn" id="openLoveNotes" aria-label="Read a love note">
+        <span aria-hidden="true">💌</span>
+      </button>
+      <button class="icon-btn" id="openAffirmation" aria-label="Today's affirmation">
+        <span aria-hidden="true">🌷</span>
+      </button>
+      <button class="icon-btn" id="openSounds" aria-label="Ambient sounds">
+        <span aria-hidden="true">🎵</span>
+      </button>
+      <button class="icon-btn" id="hugButton" aria-label="Request a hug">
+        <span aria-hidden="true">🤗</span>
+      </button>
+      <button class="icon-btn" id="openSettings" aria-label="Settings">
+        <span aria-hidden="true">⚙️</span>
+      </button>
+    </nav>
+  </main>
+
+  <!-- ===== Love Notes Panel ===== -->
+  <div class="panel-overlay" id="loveNotesOverlay" hidden>
+    <div class="panel" role="dialog" aria-modal="true" aria-labelledby="loveNotesTitle">
+      <div class="panel__handle" aria-hidden="true"></div>
+      <div class="panel__header">
+        <h2 class="panel__title" id="loveNotesTitle">A little love note</h2>
+        <button class="icon-btn" data-close-panel aria-label="Close">✕</button>
+      </div>
+      <div class="card">
+        <p class="card__body" id="loveNoteText">Loading...</p>
+      </div>
+      <button class="cta-button" style="margin-top: var(--space-5);" id="anotherNoteButton">
+        Show me another
+      </button>
+    </div>
+  </div>
+
+  <!-- ===== Affirmation Panel ===== -->
+  <div class="panel-overlay" id="affirmationOverlay" hidden>
+    <div class="panel" role="dialog" aria-modal="true" aria-labelledby="affirmationTitle">
+      <div class="panel__handle" aria-hidden="true"></div>
+      <div class="panel__header">
+        <h2 class="panel__title" id="affirmationTitle">Today's affirmation</h2>
+        <button class="icon-btn" data-close-panel aria-label="Close">✕</button>
+      </div>
+      <div class="card">
+        <p class="card__title">Just for today</p>
+        <p class="card__body" id="affirmationText">Loading...</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Sounds Panel ===== -->
+  <div class="panel-overlay" id="soundsOverlay" hidden>
+    <div class="panel" role="dialog" aria-modal="true" aria-labelledby="soundsTitle">
+      <div class="panel__handle" aria-hidden="true"></div>
+      <div class="panel__header">
+        <h2 class="panel__title" id="soundsTitle">Ambient sounds</h2>
+        <button class="icon-btn" data-close-panel aria-label="Close">✕</button>
+      </div>
+      <div class="sound-grid" id="soundGrid">
+        <button class="sound-tile" data-sound="rain">🌧️ Rain</button>
+        <button class="sound-tile" data-sound="piano">🎹 Piano</button>
+        <button class="sound-tile" data-sound="fireplace">🔥 Fireplace</button>
+        <button class="sound-tile" data-sound="ocean">🌊 Ocean</button>
+      </div>
+      <div class="toggle-row" style="margin-top: var(--space-5);">
+        <span>Mute all sound</span>
+        <button class="switch" id="muteSwitch" role="switch" aria-checked="false" aria-label="Mute all sound"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Settings Panel ===== -->
+  <div class="panel-overlay" id="settingsOverlay" hidden>
+    <div class="panel" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <div class="panel__handle" aria-hidden="true"></div>
+      <div class="panel__header">
+        <h2 class="panel__title" id="settingsTitle">Settings</h2>
+        <button class="icon-btn" data-close-panel aria-label="Close">✕</button>
+      </div>
+      <div class="toggle-row">
+        <span>Theme</span>
+        <select id="themeSelect" aria-label="Theme">
+          <option value="auto">Automatic (by time of day)</option>
+          <option value="morning">Morning</option>
+          <option value="afternoon">Afternoon</option>
+          <option value="evening">Evening</option>
+          <option value="night">Night</option>
+        </select>
+      </div>
+      <div class="toggle-row">
+        <span>Reduce motion</span>
+        <button class="switch" id="motionSwitch" role="switch" aria-checked="false" aria-label="Reduce motion"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Toast ===== -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

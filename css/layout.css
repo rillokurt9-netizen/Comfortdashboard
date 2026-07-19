@@ -1,0 +1,201 @@
+/* ==========================================================================
+   layout.css — App shell and structural layout
+   Mobile-first. Everything centers around a single-column "phone" canvas.
+   ========================================================================== */
+
+#app {
+  position: relative;
+  min-height: 100dvh;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: calc(var(--space-6) + var(--safe-top)) var(--space-5)
+    calc(var(--space-6) + var(--safe-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  z-index: var(--z-content);
+}
+
+/* ---- Header ---- */
+.app-header {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.app-header__greeting {
+  font-size: var(--fs-2xl);
+  color: var(--color-primary-dark);
+}
+
+.app-header__subtitle {
+  font-size: var(--fs-md);
+  max-width: 34ch;
+  margin-inline: auto;
+}
+
+/* ---- Stage: avatar + scene background ---- */
+.stage {
+  position: relative;
+  flex: 1;
+  min-height: 320px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--color-secondary) 0%, var(--color-bg) 100%);
+  box-shadow: var(--shadow-md);
+}
+
+.stage__avatar-wrap {
+  position: relative;
+  z-index: 2;
+  width: min(60vw, 260px);
+}
+
+.stage__decor {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-particles);
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* ---- Speech bubble ---- */
+.speech-bubble {
+  position: absolute;
+  bottom: var(--space-5);
+  left: var(--space-4);
+  right: var(--space-4);
+  z-index: 3;
+  background: var(--surface-card);
+  border-radius: var(--radius-md);
+  padding: var(--space-4) var(--space-5);
+  box-shadow: var(--shadow-md);
+  text-align: center;
+  font-size: var(--fs-md);
+  font-weight: var(--fw-medium);
+}
+
+.speech-bubble::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -10px;
+  transform: translateX(-50%) rotate(45deg);
+  width: 20px;
+  height: 20px;
+  background: var(--surface-card);
+  border-radius: 4px;
+}
+
+/* ---- Mood row ---- */
+.mood-row {
+  display: flex;
+  gap: var(--space-3);
+  justify-content: center;
+}
+
+/* ---- CTA ---- */
+.cta-button {
+  display: block;
+  width: 100%;
+  padding: var(--space-4) var(--space-5);
+  background: var(--color-primary);
+  color: white;
+  font-size: var(--fs-md);
+  font-weight: var(--fw-semibold);
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-md);
+  text-align: center;
+  transition: transform var(--duration-fast) var(--ease-soft),
+    box-shadow var(--duration-fast) var(--ease-soft);
+}
+
+.cta-button:active {
+  transform: scale(0.97);
+}
+
+/* ---- Bottom nav ---- */
+.nav-row {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-4);
+}
+
+/* ---- Panels (love notes, settings) ---- */
+.panel-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-overlay);
+  background: rgba(45, 45, 45, 0.35);
+  backdrop-filter: blur(2px);
+  display: none;
+}
+
+.panel-overlay:not([hidden]) {
+  display: flex;
+  align-items: flex-end;
+}
+
+.panel {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  background: var(--color-cream);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  padding: var(--space-6) var(--space-5) calc(var(--space-6) + var(--safe-bottom));
+  max-height: 80dvh;
+  overflow-y: auto;
+  box-shadow: var(--shadow-lg);
+}
+
+/* ---- Toast ---- */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--space-6) + var(--safe-bottom));
+  transform: translate(-50%, 20px);
+  z-index: var(--z-toast);
+  background: var(--color-text);
+  color: white;
+  padding: var(--space-3) var(--space-5);
+  border-radius: var(--radius-full);
+  font-size: var(--fs-sm);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration-base) var(--ease-gentle),
+    transform var(--duration-base) var(--ease-soft);
+}
+
+.toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* ---- Responsive: small phones ---- */
+@media (max-width: 360px) {
+  .app-header__greeting {
+    font-size: var(--fs-xl);
+  }
+  #app {
+    padding-inline: var(--space-4);
+  }
+}
+
+/* ---- Responsive: larger viewports (tablet/desktop preview) ---- */
+@media (min-width: 640px) {
+  body {
+    background: linear-gradient(180deg, var(--color-secondary), var(--color-bg));
+  }
+  #app {
+    margin-top: var(--space-6);
+    margin-bottom: var(--space-6);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    background: var(--color-bg);
+    min-height: calc(100dvh - var(--space-8) * 2);
+  }
+}

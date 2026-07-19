@@ -1,0 +1,206 @@
+/* ==========================================================================
+   components.css — Reusable UI components
+   ========================================================================== */
+
+/* ---- Icon button (nav, mute, mood) ---- */
+.icon-btn {
+  width: 52px;
+  height: 52px;
+  border-radius: var(--radius-full);
+  background: var(--color-card);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--fs-lg);
+  transition: transform var(--duration-fast) var(--ease-soft),
+    box-shadow var(--duration-fast) var(--ease-soft);
+}
+
+.icon-btn:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.icon-btn:active {
+  transform: scale(0.92);
+}
+
+.icon-btn[aria-pressed="true"] {
+  background: var(--color-primary);
+  color: white;
+}
+
+/* ---- Mood chip (labeled icon button) ---- */
+.mood-chip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  background: var(--color-card);
+  border-radius: var(--radius-md);
+  padding: var(--space-3) var(--space-4);
+  box-shadow: var(--shadow-sm);
+  min-width: 84px;
+  transition: transform var(--duration-fast) var(--ease-soft),
+    background var(--duration-fast) var(--ease-gentle);
+}
+
+.mood-chip__emoji {
+  font-size: var(--fs-lg);
+}
+
+.mood-chip__label {
+  font-size: var(--fs-xs);
+  color: var(--color-text-soft);
+}
+
+.mood-chip:active {
+  transform: scale(0.94);
+}
+
+.mood-chip.is-selected {
+  background: var(--color-secondary);
+}
+
+/* ---- Avatar ---- */
+.avatar {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  transform-origin: 50% 85%;
+}
+
+.avatar-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* ---- Card (used in panels: love note, affirmation) ---- */
+.card {
+  background: var(--color-card);
+  border-radius: var(--radius-md);
+  padding: var(--space-5);
+  box-shadow: var(--shadow-sm);
+}
+
+.card + .card {
+  margin-top: var(--space-4);
+}
+
+.card__title {
+  font-size: var(--fs-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-primary-dark);
+  margin-bottom: var(--space-2);
+}
+
+.card__body {
+  font-size: var(--fs-md);
+  color: var(--color-text);
+  line-height: 1.6;
+}
+
+/* ---- Panel header ---- */
+.panel__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-5);
+}
+
+.panel__title {
+  font-size: var(--fs-lg);
+  color: var(--color-primary-dark);
+}
+
+.panel__handle {
+  width: 40px;
+  height: 4px;
+  border-radius: var(--radius-full);
+  background: var(--color-secondary);
+  margin: 0 auto var(--space-4);
+}
+
+/* ---- Toggle row (settings) ---- */
+.toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--color-secondary);
+}
+
+.toggle-row:last-child {
+  border-bottom: none;
+}
+
+.switch {
+  position: relative;
+  width: 46px;
+  height: 26px;
+  border-radius: var(--radius-full);
+  background: var(--color-secondary);
+  transition: background var(--duration-fast) var(--ease-gentle);
+}
+
+.switch::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--duration-fast) var(--ease-soft);
+}
+
+.switch[aria-checked="true"] {
+  background: var(--color-primary);
+}
+
+.switch[aria-checked="true"]::after {
+  transform: translateX(20px);
+}
+
+/* ---- Sound tile grid ---- */
+.sound-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-3);
+}
+
+.sound-tile {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--color-card);
+  box-shadow: var(--shadow-sm);
+  font-size: var(--fs-sm);
+}
+
+.sound-tile.is-active {
+  background: var(--color-secondary);
+  box-shadow: var(--shadow-inset);
+}
+
+/* ---- Skip link ---- */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: var(--space-4);
+  background: var(--color-text);
+  color: white;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-sm);
+  z-index: 100;
+  transition: top var(--duration-fast) var(--ease-gentle);
+}
+
+.skip-link:focus {
+  top: var(--space-4);
+}

@@ -1,0 +1,165 @@
+/* ==========================================================================
+   animations.css — Keyframes
+   All animations are additionally gated by JS via prefers-reduced-motion
+   (see utils.js -> prefersReducedMotion()). CSS-level guard lives in reset.css.
+   ========================================================================== */
+
+/* ---- Idle: gentle bob ---- */
+@keyframes avatar-idle {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-6px) scale(1.01); }
+}
+.avatar[data-state="idle"] { animation: avatar-idle 3.2s var(--ease-gentle) infinite; }
+
+/* ---- Breathing: slow scale, used lying down ---- */
+@keyframes avatar-breathing {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(1.035); }
+}
+.avatar[data-state="breathing"] { animation: avatar-breathing 4s ease-in-out infinite; transform-origin: 50% 100%; }
+
+/* ---- Blink (applied to eye elements, not whole avatar) ---- */
+@keyframes eye-blink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(0.08); }
+}
+.avatar-eye { transform-origin: 50% 50%; animation: eye-blink 4.6s ease-in-out infinite; }
+
+/* ---- Smile morph handled via JS class swap on mouth path (see avatar.js) ---- */
+
+/* ---- Walk: subtle side sway + step ---- */
+@keyframes avatar-walk {
+  0%, 100% { transform: translateX(0) rotate(0deg); }
+  25% { transform: translateX(4px) rotate(1deg); }
+  75% { transform: translateX(-4px) rotate(-1deg); }
+}
+.avatar[data-state="walk"] { animation: avatar-walk 0.6s var(--ease-gentle) infinite; }
+
+/* ---- Reach: arm extends toward an object ---- */
+@keyframes arm-reach {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-28deg); }
+}
+.avatar[data-state="reach"] .avatar-arm--right { animation: arm-reach 1.4s var(--ease-soft) infinite; transform-origin: 70% 20%; }
+
+/* ---- Hold item: tiny sway to sell weight ---- */
+@keyframes item-sway {
+  0%, 100% { transform: rotate(-2deg); }
+  50% { transform: rotate(2deg); }
+}
+.avatar[data-state="hold"] .avatar-held-item { animation: item-sway 2.6s ease-in-out infinite; transform-origin: 50% 100%; }
+
+/* ---- Heart pulse ---- */
+@keyframes heart-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.18); }
+}
+.avatar[data-state="heart"] .avatar-heart-emit { animation: heart-pulse 1s var(--ease-soft) infinite; }
+
+/* ---- Hug: arms wrap inward, screen gently squeezes ---- */
+@keyframes arm-hug-left {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(35deg); }
+}
+@keyframes arm-hug-right {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(-35deg); }
+}
+.avatar[data-state="hug"] .avatar-arm--left { animation: arm-hug-left 0.6s var(--ease-soft) forwards; transform-origin: 30% 20%; }
+.avatar[data-state="hug"] .avatar-arm--right { animation: arm-hug-right 0.6s var(--ease-soft) forwards; transform-origin: 70% 20%; }
+
+@keyframes screen-squeeze {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(0.985); }
+}
+.stage.is-hugging { animation: screen-squeeze 0.6s var(--ease-soft) 2; }
+
+/* ---- Wave ---- */
+@keyframes arm-wave {
+  0%, 100% { transform: rotate(-10deg); }
+  50% { transform: rotate(-45deg); }
+}
+.avatar[data-state="wave"] .avatar-arm--right { animation: arm-wave 0.6s ease-in-out 3; transform-origin: 70% 20%; }
+
+/* ---- Steam (tea scene) ---- */
+@keyframes steam-rise {
+  0% { transform: translateY(0) scaleX(1); opacity: 0.7; }
+  100% { transform: translateY(-26px) scaleX(1.4); opacity: 0; }
+}
+.steam-wisp { animation: steam-rise 2.2s ease-out infinite; }
+.steam-wisp:nth-child(2) { animation-delay: 0.6s; }
+.steam-wisp:nth-child(3) { animation-delay: 1.2s; }
+
+/* ---- Heating pad glow pulse ---- */
+@keyframes pad-glow {
+  0%, 100% { filter: drop-shadow(0 0 6px rgba(246, 199, 139, 0.5)); }
+  50% { filter: drop-shadow(0 0 16px rgba(246, 199, 139, 0.9)); }
+}
+.heating-pad { animation: pad-glow 1.8s ease-in-out infinite; }
+
+/* ---- Blanket settle (rest scene) ---- */
+@keyframes blanket-settle {
+  0% { transform: translateY(14px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+.blanket { animation: blanket-settle var(--duration-slow) var(--ease-soft) forwards; }
+
+/* ---- Floating hearts / particles ---- */
+@keyframes float-up {
+  0% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.9; }
+  100% { transform: translateY(-120px) translateX(var(--drift, 10px)) rotate(20deg); opacity: 0; }
+}
+.particle { animation: float-up linear infinite; }
+
+/* ---- Scene transitions (used by SceneManager) ---- */
+.scene-fade-enter {
+  opacity: 0;
+  transform: scale(0.96);
+}
+.scene-fade-enter-active {
+  opacity: 1;
+  transform: scale(1);
+  transition: opacity var(--duration-base) var(--ease-gentle),
+    transform var(--duration-base) var(--ease-soft);
+}
+.scene-fade-exit {
+  opacity: 1;
+  transform: scale(1);
+}
+.scene-fade-exit-active {
+  opacity: 0;
+  transform: scale(1.04);
+  transition: opacity var(--duration-base) var(--ease-gentle),
+    transform var(--duration-base) var(--ease-soft);
+}
+
+/* ---- Speech bubble entrance ---- */
+@keyframes bubble-pop {
+  0% { opacity: 0; transform: translateY(8px) scale(0.94); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+.speech-bubble.is-entering {
+  animation: bubble-pop var(--duration-base) var(--ease-soft);
+}
+
+/* ---- Panel slide ---- */
+@keyframes panel-slide-up {
+  0% { transform: translateY(100%); }
+  100% { transform: translateY(0); }
+}
+.panel {
+  animation: panel-slide-up var(--duration-base) var(--ease-soft);
+}
+
+/* ---- Reduced motion overrides: freeze on a pleasant resting frame ---- */
+.motion-reduced .avatar,
+.motion-reduced .avatar-eye,
+.motion-reduced .steam-wisp,
+.motion-reduced .heating-pad,
+.motion-reduced .particle,
+.motion-reduced .avatar-arm--left,
+.motion-reduced .avatar-arm--right,
+.motion-reduced .avatar-heart-emit {
+  animation: none !important;
+}

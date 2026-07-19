@@ -1,0 +1,61 @@
+/* ==========================================================================
+   themes.css — Day/Night theme variants
+   Applied by app.js via [data-theme] on <html>, based on device time
+   (or a user override stored in localStorage).
+   ========================================================================== */
+
+/* ---- Morning: soft peach light ---- */
+:root[data-theme="morning"] {
+  --color-bg: #fff6ef;
+  --color-secondary: #ffe1c9;
+  --color-primary: #ff9a76;
+  --color-primary-dark: #e87a52;
+  --color-gold: #ffcf8f;
+}
+
+/* ---- Afternoon: default warm pink (brief's base palette) ---- */
+:root[data-theme="afternoon"] {
+  --color-bg: #fff5f7;
+  --color-secondary: #ffd7e6;
+  --color-primary: #ff85a2;
+  --color-primary-dark: #e8628a;
+}
+
+/* ---- Evening: dusky mauve ---- */
+:root[data-theme="evening"] {
+  --color-bg: #f7eef2;
+  --color-secondary: #e6c9dd;
+  --color-primary: #cf7ea3;
+  --color-primary-dark: #a85a80;
+  --color-text: #382b33;
+}
+
+/* ---- Night: deep, low-glare, still warm ---- */
+:root[data-theme="night"] {
+  --color-bg: #241b28;
+  --color-card: #322639;
+  --color-secondary: #4a3a55;
+  --color-primary: #d98db3;
+  --color-primary-dark: #f0a8cd;
+  --color-text: #f3e9f0;
+  --color-text-soft: #cbb9c8;
+  --color-cream: #2b2130;
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.32);
+  --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.4);
+}
+
+:root[data-theme="night"] .stage {
+  background: linear-gradient(180deg, var(--color-secondary) 0%, var(--color-bg) 100%);
+}
+
+/* ---- Mood-reactive accent (applied alongside theme, via [data-mood]) ---- */
+:root[data-mood="hurts"] {
+  --color-primary: var(--color-error);
+  --color-primary-dark: #e06b52;
+}
+
+:root[data-mood="hug"] {
+  --color-primary: var(--color-lavender);
+  --color-primary-dark: #a98fc7;
+}
